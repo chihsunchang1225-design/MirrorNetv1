@@ -68,3 +68,12 @@ The inference core inside every project directory is engineered with **Zero Plat
 ### Cross-Platform Porting & Custom Model Weights
 - **Seamless Porting to Other MCUs**: Simply copy the `.cpp` and `.h` files listed above into any toolchain supporting standard C++11/14 (such as **STM32**, **RP2040**, **nRF52**, or **RISC-V MCUs**), allocate the required static SRAM buffers in global scope according to the header comments in `AI_inference.h`, and call `run_inference()` directly.
 - **Replacing Custom Model Weights**: This repository provides pre-exported `best_model_weight.h` header files. Since `MirrorNetv1.py` only defines the PyTorch network architecture, developers wishing to deploy custom datasets can either implement their own weight export script aligned with the numerical precision and scaling conventions of the C++ operators, or leverage modern LLM-assisted weight tuning and tensor-array generation workflows to reconstruct the header file.
+
+---
+
+## 5. License & Commercial Restrictions
+
+All C++ inference engine source files, low-level operators (`MirrorConv`, `NN_Blocks_int8`, `AI_inference`), firmware sketches, and pre-exported weight headers within this directory (`deploy/`) are licensed under the **[PolyForm Noncommercial License 1.0.0](LICENSE)**:
+
+* **Academic & Personal Non-Commercial Use (Free):** Researchers, educators, and students are free to use, modify, and port this codebase to other microcontrollers for academic experiments, publications, and personal non-commercial projects.
+* **Commercial Use & Derivative Works (Commercial License Required):** Integrating any code from this directory—or any derivative/ported implementation derived from it—into commercial products, proprietary firmware, or commercial services is strictly prohibited without a separate **Commercial License**. For commercial licensing or custom dataset quantization/export pipelines, please contact: **[chihsunchang1225@gmail.com]**.
